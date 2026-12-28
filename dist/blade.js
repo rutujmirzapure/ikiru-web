@@ -1,96 +1,155 @@
-// Three.js scene projected to ink polygons, including in browsers without WebGL.
-import {Group,PerspectiveCamera,Vector3,Matrix4} from './vendor/three.module.min.js';
-export function katana(canvas){
+// Three.js perspective projection with continuous ink paths for each polished surface.
+import { Group, PerspectiveCamera, Vector3, Matrix4 } from './vendor/three.module.min.js';
+
+export function katana(canvas) {
  const ctx=canvas.getContext('2d'),camera=new PerspectiveCamera(38,1,.1,100);
- const sword=new Group(),faces=[],projection=new Matrix4(),light=new Vector3(-.5,.65,.6).normalize();
- camera.position.z=16;camera.updateMatrixWorld();
- function face(points,tone,shine=0,edge=false){
-   const v=points.map(a=>new Vector3(...a));
-   const normal=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize();
-   faces.push({v,screen:v.map(()=>new Vector3()),normal,tone,shine,edge,z:0});
+ const sword=new Group(),projection=new Matrix4(),v=new Vector3();
+ const {sin,cos,PI,abs,min,max}=Math, tau=2*PI;
+ camera.position.z=16; camera.updateMatrixWorld();
+ let ox,oy,unit,roll,side;
+ function P(x,y,z=0){
+   v.set(x,y,z).applyMatrix4(projection);
+   return [ox+v.x*innerWidth*.5,oy-v.y*innerHeight*.5];
  }
- const tau=Math.PI*2;
- function ring(y,r,d,n=20,angle=0){
-   return Array.from({length:n},(_,i)=>[r*Math.cos(tau*i/n+angle),y,d*Math.sin(tau*i/n+angle)]);
+ function path(points,fill,stroke,width=.007,closed=true){
+   ctx.beginPath();
+   for(const p of points)ctx.lineTo(...p);
+   if(closed)ctx.closePath();
+   if(fill){ctx.fillStyle=fill;ctx.fill('evenodd')}
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=max(.38,width*unit);ctx.stroke()}
  }
- function connect(a,b,tone,shine=0,edge=false){
-   a.forEach((v,i)=>{const j=(i+1)%a.length;face([v,a[j],b[j],b[i]],Array.isArray(tone)?tone[i%tone.length]:tone,shine,edge)});
+ const line=(pts,c,w)=>path(pts,null,c,w,false);
+ const sample=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+ function grad(a,b,colors){
+   const g=ctx.createLinearGradient(...a,...b);
+   colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g;
  }
- function band(y,h,r,d,c,shine=0,n=24){
-   const a=ring(y,r,d,n),b=ring(y+h,r,d,n);connect(a,b,c,shine);
-   face(a,c,shine);face(b,c,shine);
+ const bright=['#303034','#eee','#747477','#202022','#888','#fff','#48484b'];
+ const black=['#060606','#444','#161616','#080808','#292929','#080808'];
+ function rim(y,r,d,k=0){
+   return sample(64,t=>{
+     const a=t*tau,s=1+k*cos(4*a);
+     return P(r*cos(a)*s,y,d*sin(a)*s);
+   });
  }
- // Ridge, satin steel, tempered edge and curved point.
- function blade(t){
-   const x=.58*t*t, y=1.28-7.68*t;
-   const w=.213*(1-.24*t)*Math.sqrt(Math.max(.00001,1-Math.pow(t,32)));
-   const wave=.014*Math.sin(80*t)*Math.sin(t*19);
-   return [[-1,0],[-.75,.034],[-.58,.063],[.62+wave*4,.03],[1,0],[.62+wave*4,-.03],[-.58,-.063],[-.75,-.034]].map(([u,z])=>[x+(u+1)*w-.2,y,z*w*5]);
+ // Each metal fitting has a rolled edge and an anisotropic reflection.
+ function cuff(y,h,r,d,palette=bright){
+   const arc=b=>sample(22,t=>P(r*sin(PI*(t-.5)-roll),b,d*cos(PI*(t-.5)-roll)));
+   const a=arc(y),b=arc(y+h);
+   path([...a,...b.slice().reverse()],grad(a[0],a.at(-1),palette),'#141414',.009);
+   line(a,'#eeeeee',.009);line(b,'#999',.008);
  }
- for(let i=0;i<72;i++)connect(blade(i/72),blade((i+1)/72),[245,10,93,242,242,93,10,245],76);
- band(1.16,.44,.245,.112,133,115,8);
- band(1.55,.09,.35,.24,211,40);
- // Lacquered iron tsuba with raised rim and silver pins.
- band(1.64,.15,.701,.60,16,45,40);
- for(const h of [1.62,1.78])band(h,.038,.716,.612,150,95,40);
- band(1.813,.052,.61,.51,10,12,40);
- for(let i=0;i<12;i++){
-   const a=tau*i/12;
-   face(ring(1.872,.044,.044,6).map(([x,y,z])=>[x+.48*Math.cos(a),y,z+.4*Math.sin(a)]),225);
+ function steel(){
+   const point=(t,u,z=0)=>{
+     const q=max(0,(t-.925)/.075), taper=1-q*q;
+     const spine=-.195-.54*t*t;
+     return P(spine+.39*(1-.23*t)*taper*u,1.38-7.93*t,z*side*taper);
+   };
+   const strip=(a,b,color,za,zb)=>{
+     path([...sample(88,t=>point(t,a,za)),...sample(88,t=>point(1-t,b,zb))],color);
+   };
+   const a=point(0,.5),b=point(1,.5);
+   const glint=.5+.28*sin(roll*1.7);
+   const satin=ctx.createLinearGradient(...a,...b);
+   for(const [at,c] of [[0,'#37383a'],[.09,'#88898a'],[glint-.12,'#353537'],[glint,'#efefef'],[glint+.06,'#969699'],[glint+.19,'#45464a'],[1,'#bdbdbd']])satin.addColorStop(at,c);
+   strip(0,1,'#f9f9fa',0,0);
+   strip(.036,.98,satin,.014,.004);
+   strip(.055,.24,grad(a,b,['#777','#111','#494949','#0a0a0a','#999']),.014,.046);
+   strip(.107,.174,'#070708',.023,.033);
+   strip(.222,.247,'#fff',.045,.047);
+   strip(.249,.274,'#1a1a1c',.046,.045);
+   const wave=t=>.70+.043*sin(106*t)+.038*sin(51*t)+.023*cos(161*t);
+   const hamon=sample(280,t=>point(t,wave(t),.018));
+   path([...hamon,...sample(96,t=>point(1-t,1))],grad(a,b,['#eee','#acadb0','#fff','#888','#fff']));
+   line(hamon,'#ffffffdf',.009);
+   line(sample(96,t=>point(t,1)),'white',.018);
+   line(sample(96,t=>point(t,0)),'#eee',.009);
+   for(let i=0;i<12;i++){
+     const u=.30+i*.031;
+     line(sample(40,t=>point(t,u,.043-.04*(u-.27))),i%3?'#ffffff33':'#0004',.003);
+   }
+   line([point(.92,.035),point(.932,.98)],'#fff',.012);
+   // Short diagonal file marks on the habaki.
+   cuff(1.234,.374,.218,.093,bright);
+   for(let j=0;j<8;j++)line([P(-.165,1.27+.034*j,.076*side),P(.157,1.315+.034*j,.076*side)],'#13131599',.007);
+   cuff(1.56,.055,.267,.138,black);
+   cuff(1.615,.04,.321,.19);
  }
- band(1.87,.15,.315,.237,119,130);
- for(let i=0;i<40;i++)connect(ring(2.02+i*.074,.225,.164,16),ring(2.02+(i+1)*.074,.225,.164,16),195,24);
- // Crossing silk cords leave diamonds of white rayskin visible between wraps.
- for(let i=0;i<11;i++){
-   for(const sign of [-1,1]){
-     const arc=(j,offset)=>{const a=j*tau/20;return [.258*Math.cos(a),2.04+i*.26+offset+sign*.154*Math.cos(a),.204*Math.sin(a)]};
-     for(let j=0;j<20;j++){
-       for(const [lo,hi,c] of [[0,.105,9],[.105,.124,74],[.124,.158,12]])
-         face([arc(j,lo),arc(j+1,lo),arc(j+1,hi),arc(j,hi)],c,16);
+ function guard(front){
+   // Scalloped iron guard, with eight pierced silver-edged petals.
+   const near=front?1.796:1.66, far=front?1.66:1.796;
+   const contour=y=>rim(y,.68,.575,.09);
+   const outer=contour(near),back=contour(far);
+   const petal=(i,y,scale=1)=>sample(24,t=>{
+     const u=i*PI/4,angle=u+scale*.203*sin(t*tau);
+     const r=.425+scale*(.135+.045*cos(4*u))*cos(t*tau);
+     return P(r*cos(angle),y,.84*r*sin(angle));
+   });
+   const holes=Array.from({length:8},(_,i)=>petal(i,near));
+   const metal=grad(outer[0],outer[32],bright);
+   path(back,'#101010','#eee',.014);
+   for(let i=0;i<64;i++){
+     path([back[i],back[i+1],outer[i+1],outer[i]],i%4?'#18181a':'#373739','#555',.004);
+   }
+   path(outer,grad(outer[0],outer[32],['#171717','#4b4b4b','#0e0e10','#333','#080808']),metal,.031);
+   path(rim(near,.621,.525,.09),null,'#ddd',.009);
+   holes.forEach((h,i)=>{
+     path(h,'#030303',metal,.018);
+     line(petal(i,near,1.18),'#9c9c9c',.006);
+     const a=(i+.5)*PI/4;
+     path(sample(10,t=>P(.548*cos(a)+.024*cos(t*tau),near,.46*sin(a)+.023*sin(t*tau))),metal);
+   });
+   path(rim(near,.295,.188),'#111',metal,.023);
+ }
+ function handle(){
+   // Silk bands follow the elliptical grip. Alternating order interlaces the folds.
+   const surface=(x,y,s=1)=>P(.22*s*x,y,.17*s*side*Math.sqrt(max(0,1-x*x)));
+   const width=.232;
+   const a=P(-width,2),b=P(width,2);
+   path([a,b,P(width,5.03),P(-width,5.03)],grad(a,b,['#505050','#ddd','#fff','#777']),'#aaa');
+   for(let i=0;i<11;i++){
+     const y=2.134+i*.26;
+     for(let j=-2;j<=2;j++)for(let k=-1;k<=1;k++){
+       const q=surface(j*.15,y+k*.036);
+       ctx.fillStyle='#454545';ctx.fillRect(...q,max(.6,unit*.013),max(.6,unit*.013));
      }
    }
+   for(let i=-1;i<11;i++){
+     for(const sign of (i%2?[-1,1]:[1,-1])){
+       const cord=(t,o)=>{const x=sin((t-.5)*PI);
+         return surface(x,2.264+i*.26+sign*x*.154+o*(.69+.31*abs(x)),1.065)};
+       const along=o=>sample(14,t=>cord(t,o));
+       path([...along(-.108),...along(.108).reverse()],grad(cord(0,0),cord(1,0),black),'#070708',.015);
+       for(const [offset,c] of [[-.087,'#999'],[-.058,'#444'],[.015,'#333'],[.065,'#555']])line(along(offset),c,.005);
+     }
+   }
+   cuff(1.80,.055,.311,.20);
+   cuff(1.855,.184,.264,.192,black);
+   cuff(1.91,.035,.265,.195);
+   cuff(2.015,.038,.266,.194);
+   cuff(4.91,.17,.255,.198,black);
+   cuff(4.922,.035,.264,.211);
+   cuff(5.066,.048,.237,.185);
  }
- for(const y of [1.99,4.89]){band(y,.14,.278,.224,20,45);band(y+.12,.035,.28,.23,201,58)}
- band(5.04,.07,.236,.20,32,108);
- const normal=new Vector3();
- function render(t){
-   const w=innerWidth,h=innerHeight,dpr=Math.min(2,devicePixelRatio,Math.sqrt(3200000/(w*h)));
+ return function draw(t){
+   const w=innerWidth,h=innerHeight,dpr=min(2,devicePixelRatio,Math.sqrt(3200000/(w*h)));
    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
    }
    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+   ctx.lineJoin='round';ctx.lineCap='round';
    const mobile=w<=760||w/h<=.8,step=t<1?0:1,u=t-step,e=u*u*(3-2*u);
    const mix=(a,b,c)=>step?b+(c-b)*e:a+(b-a)*e;
-   const x=w*(mobile?mix(.65,.49,.5):mix(.811,.246,.79)),y=h*(mobile?mix(.297,.275,.27):mix(.63,.53,.53));
-   if(t>.45){
-     ctx.save();ctx.translate(x,y);ctx.rotate(t*.78);
-     ctx.globalAlpha=Math.min(1,(t-.45)*2)*.48;
-     const r=Math.min(w*(mobile?.34:.19),h*.32);
-     for(let j=0;j<62;j++){
-       ctx.beginPath();ctx.strokeStyle=j%3?'#555':'#999';ctx.lineWidth=.4+(j%4)*.4;
-       ctx.arc(0,0,r*(.84+.0028*j),.7+Math.sin(j*97)*.29,6.3+Math.cos(j*23)*.4);ctx.stroke();
-     }
-     ctx.restore();
-   }
+   ox=w*(mobile?mix(.65,.49,.5):mix(.811,.251,.777));
+   oy=h*(mobile?mix(.297,.282,.28):mix(.63,.53,.535));
    camera.aspect=w/h;camera.updateProjectionMatrix();
-   sword.rotation.set(mix(-.29,.28,-.37),mix(.18,2.83,5.92),mobile?mix(-.9,-1.92,-4.12):mix(-.86,-2.65,-3.58),'ZXY');
-   sword.scale.setScalar(mobile?Math.min(.84*w/h,.67):Math.min(mix(1.07,.78,.77),.94*w/h));
-   sword.updateMatrixWorld();
+   const pitch=mix(-.26,.345,-.34);
+   roll=mix(.15,-.37,.32);side=1;
+   sword.rotation.set(pitch,roll,mobile?mix(-.9,-2.16,-4.12):mix(-.86,-2.62,-3.55),'ZXY');
+   const scale=mobile?min(.86*w/h,.62):min(mix(1.05,.78,.765),.92*w/h);
+   sword.scale.setScalar(scale);sword.updateMatrixWorld();
    projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(sword.matrixWorld);
-   for(const f of faces){
-     f.z=0;
-     f.v.forEach((v,i)=>{const p=f.screen[i].copy(v).applyMatrix4(projection);f.z+=p.z;p.x=x+p.x*w*.5;p.y=y-p.y*h*.5});
-     f.z/=f.v.length;
-   }
-   faces.sort((a,b)=>b.z-a.z);
-   ctx.lineJoin='round';
-   for(const f of faces){
-     const reflect=Math.abs(normal.copy(f.normal).transformDirection(sword.matrixWorld).dot(light));
-     const tone=Math.max(3,Math.min(255,Math.round(f.tone+f.shine*(reflect-.42))));
-     ctx.fillStyle=ctx.strokeStyle='rgb('+tone+','+tone+','+tone+')';
-     ctx.lineWidth=.72;ctx.beginPath();
-     f.screen.forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.fill();ctx.stroke();
-   }
- }
- return render;
+   unit=h*scale/(32*Math.tan(19*PI/180));
+   if(pitch>0){steel();guard(true);handle()}else{handle();guard(false);steel()}
+ };
 }

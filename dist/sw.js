@@ -1,4 +1,4 @@
-const prefix='ikiru-'+self.registration.scope,version=prefix+'-2.5.1';
+const prefix='ikiru-'+self.registration.scope,version=prefix+'-2.6.0';
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.html','ink.css','ink.js','blade.js','assets/ronin.webp','app.js','focus.js','activity.js','assets/study.webp','assets/work.webp','assets/rutuj.webp','style.css','routine.js','studio.js','city.js','skyline.js','vendor/three.module.min.js','vendor/three.core.min.js','manifest.webmanifest','assets/city.webp','assets/icon.png','assets/small.png','assets/focus.mp3'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
