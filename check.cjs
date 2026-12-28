@@ -17,3 +17,14 @@ assert.equal(launch(timer,'Read',100),true);
 assert.equal(timer.end,500100);
 assert.equal(persist({}, {setItem(){throw Error('quota')}},'test'),false);
 console.log('Calendar, conflicts, XP, resume and storage checks passed.');
+
+{
+ const {activityDays}=require('./dist/activity.js');
+ const move=(date,n)=>new Date(Date.parse(date+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+ for(const today of ['2024-03-01','2026-12-28','2027-01-03']){
+   const {days,total,offset}=activityDays(today,move,date=>({n:date===today?6:date===move(today,-1)?1:0}));
+   require('node:assert')(days.length===365&&total===7&&days[364].level===4&&days[363].level===1&&days[0].level===0&&offset<7);
+   if(today==='2024-03-01')require('node:assert')(days[363].date==='2024-02-29');
+ }
+ console.log('Activity calendar and completion levels passed.');
+}
