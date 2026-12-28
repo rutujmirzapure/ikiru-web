@@ -173,3 +173,49 @@
 }
 
 .hero .portrait{position:absolute;bottom:0;right:3%;height:96%;max-width:40%;object-fit:contain;object-position:right bottom;pointer-events:none}
+/* Sleep */
+.night{display:grid;gap:16px;container-type:inline-size;font-variant-numeric:tabular-nums}
+.night header,.night-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.night h1,.night .panel h2{margin:0;letter-spacing:-.04em}
+.night h1{font-size:2.15rem}
+.night .panel{margin:0;padding:22px;min-width:0}
+.night .panel h2{font-size:1.2rem}
+.night small{color:#bbb;font-size:.875rem;display:block}
+.night .moonrise{padding:30px 26px;background:linear-gradient(90deg,#0b0b0b 0%,#0b0b0b 28%,transparent 69%),url(assets/night.svg) right center / auto 100% no-repeat,#0b0b0b;min-height:208px}
+.night .moonrise small,.night-caption,#sleepEstimate,#nightPlan output{color:#ffcc73}
+.night .moonrise h2{font-size:clamp(2rem,7cqw,3.6rem);margin:8px 0;line-height:1.1}
+.night-caption{margin-top:15px;font-size:.9rem}
+.night-stats{display:flex;gap:6%;margin-top:14px}
+.night-stats>div{flex:1}
+.night-stats strong{display:block;font-size:clamp(1rem,3cqw,1.45rem);margin-top:4px;letter-spacing:-.035em}
+.night-plan button,.night-row button{background:#24211b;color:#ffd078;border-radius:9px;min-height:40px;padding:0 14px;font-weight:600;font-size:.9rem}
+.night-chart{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:24px 0 12px;text-align:center}
+.night-chart>div{display:grid;justify-items:center;grid-template-rows:26px 110px 28px}
+.night-chart b{font-size:.86rem;font-weight:500}
+.night-chart small{align-self:end}
+.night-chart button{border-radius:7px;background:#262626;width:min(75%,46px);padding:0;display:flex;align-items:end;overflow:hidden}
+.night-chart i{display:block;width:100%;background:linear-gradient(#ffd67c,#d88a22);border-radius:7px}
+.night-chart:after{content:"";position:absolute;inset: auto 2% calc(28px + 110px * var(--goal-n, .8));border-top:1px dashed #ffdb90;pointer-events:none}
+.night-key:before{content:"";display:inline-block;width:22px;border-top:1px dashed #ffdb90;vertical-align:middle;margin-right:8px}
+.night-row{border-top:1px solid var(--line);padding:13px 0;flex-wrap:wrap}
+.night-row>div{margin-right:auto}
+.night-row strong{margin-right:8px}
+.night-row button:last-child{background:transparent;color:#ccc;font-size:1.25rem}
+.night .panel:last-child h2{margin-bottom:16px}
+.night .panel:last-child>small{margin-top:10px}
+.night button:hover{filter:brightness(1.35)}
+#sleepEstimate,#nightPlan output{display:block;margin:14px 0}
+#sleepDialog label{min-width:0}
+@container(max-width:520px){
+ .night .panel{padding:16px}
+ .night .moonrise{padding:24px 16px;min-height:180px;background-size:100% 100%,auto 100%;background-position:center,right -48px bottom;background-image:linear-gradient(90deg,#0b0b0b 5%,#0b0b0bf5 30%,transparent 85%),url(assets/night.svg)}
+ .night .moonrise>div{max-width:66%;font-size:.88rem}
+ .night-stats{gap:4px}
+ .night .panel h2{font-size:1.1rem}
+ .night .moonrise h2{font-size:2rem}
+ .night-chart small,.night-chart b{font-size:.78rem}
+ .night-row{font-size:.9rem;gap:4px}
+ .night-row button{padding:0 9px}
+ .night-row button:last-child{width:34px}
+ .night-row strong{margin-right:3px}
+}

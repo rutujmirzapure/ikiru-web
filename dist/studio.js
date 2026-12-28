@@ -97,6 +97,8 @@ const entryLanguage=new URLSearchParams(location.search).get('lang');
 if(entryLanguage==='ja'||entryLanguage==='en'){state.lang=entryLanguage;save();history.replaceState(null,'',location.pathname+location.hash)}
 daylight();render();
 if('serviceWorker' in navigator && location.protocol==='https:'){
- navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline cache unavailable'));
+  navigator.serviceWorker.getRegistration('./').then(reg=>{
+    if(reg?.active?.scriptURL===new URL('./sw.js',location.href).href)return reg.update()
+  }).catch(()=>{});
 }
-if(['planner','focus','progress','sleep','today'].includes(location.hash.slice(1)))switchPage(location.hash.slice(1));
+if(!document.getElementById('landing')&&['planner','focus','progress','sleep','today'].includes(location.hash.slice(1)))switchPage(location.hash.slice(1));

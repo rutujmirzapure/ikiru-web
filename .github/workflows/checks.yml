@@ -1,0 +1,19 @@
+name: IKIRU checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.cjs
+      - run: git diff --exit-code -- dist/index.html dist/dashboard.html dist/startup.js
+      - run: node check.cjs
+      - run: node standalone.cjs "$RUNNER_TEMP/IKIRU-Offline.html"

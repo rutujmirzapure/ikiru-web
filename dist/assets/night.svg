@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220">
+<defs>
+<radialGradient id="halo"><stop stop-color="#efad46" stop-opacity=".55"/><stop offset="1" stop-color="#dd7c17" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffe7aa"/><stop offset="1" stop-color="#ef9d32"/></linearGradient>
+<pattern id="stars" width="173" height="103" patternUnits="userSpaceOnUse"><path stroke="#ffdda0" stroke-linecap="round" d="M26 23h.5M68 91h1M114 59h.5M161 15h.2M137 87h.5M63 52h.3M82 32h1M5 75h.2"/></pattern>
+</defs>
+<rect width="520" height="220" fill="url(#stars)"/>
+<circle cx="387" cy="92" r="153" fill="url(#halo)"/>
+<circle cx="387" cy="92" r="57" fill="url(#moon)"/>
+<path fill="#4a3726" d="M40 190L153 117 188 131 245 93 282 119 304 113 351 138 393 106 409 117 474 72 520 104V220H40Z"/>
+<path fill="#291f1a" d="M0 148L119 115 210 163 253 146 270 151 319 119 345 101 399 139 451 111 492 132 520 114V220H0Z"/>
+<path fill="#171514" d="M0 205L120 135 220 158 253 155 338 179 412 139 435 141 520 91V220H0Z"/>
+<path fill="#0a0a0a" d="M0 171L85 144 155 162 235 143 329 181 393 191 520 141V220H0Z"/>
+<path fill="none" stroke="#271c12" stroke-width="1.6" d="M313 69q6 -1 10 4q2 -7 9 -9M292 84q5 0 8 3q1 -5 7 -6M339 81q5 0 8 4q2 -5 6 -6"/>
+</svg>

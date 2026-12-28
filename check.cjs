@@ -43,3 +43,14 @@ console.log('Calendar, conflicts, XP, resume and storage checks passed.');
  check.equal(data.sessions.length,3);check.ok(changeMode(timer,'study'));check.equal(timer.duration,25);
  console.log('Focus modes, paused sessions, legacy totals and breaks passed.');
 }
+
+const night=require('node:vm').runInNewContext(
+  require('node:fs').readFileSync(__dirname+'/dist/sleep.js','utf8')+'\n;({nightLength,planBed})',
+  {mins:clock=>Number(clock.slice(0,2))*60+Number(clock.slice(3))}
+);
+assert.equal(night.nightLength('23:30','07:00'),450);
+assert.equal(night.nightLength('01:15','08:00'),405);
+assert.equal(night.nightLength('00:00','00:00'),0);
+assert.equal(night.planBed('07:00',450),'23:30');
+assert.equal(night.planBed('12:00',480),'04:00');
+console.log('Sleep duration and bedtime checks passed.');

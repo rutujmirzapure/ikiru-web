@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IKIRU 生きる — Live with intention</title>
+<meta name="theme-color" content="#000"><meta name="description" content="Plan your daily routine, focus on one task and track a year of progress in IKIRU.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/small.png">
+<link rel="preload" as="image" href="assets/ronin.webp"><link rel="stylesheet" href="ink.css">
+<script defer src="ink.js"></script></head>
+<body>
+<div class="scene" aria-hidden="true"><div class="art"></div><canvas></canvas></div>
+<header><a class="wordmark" href="#discipline">IKIRU <span lang="ja">生きる</span></a>
+<div class="tools"><button id="lang">日本語</button><a class="open" href="#app/today"><span data-ja="今日を開く">Open IKIRU</span> ↗</a></div></header>
+<main>
+<section id="discipline"><div><small>01 &nbsp; / &nbsp; <span lang="ja">規律</span></small>
+<h1 data-ja="規律">Discipline</h1>
+<p data-ja="朝の最初の予定から、夜の休息まで。自分の一日を組み立てよう。">Give your day a shape, from the first task in the morning to the moment you wind down.</p>
+<a href="#app/planner"><span data-ja="一日を計画">Plan my day</span> →</a></div></section>
+<section id="focus"><div><small>02 &nbsp; / &nbsp; <span lang="ja">集中</span></small>
+<h2 data-ja="集中">Focus</h2>
+<p data-ja="目標をひとつ決めよう。勉強は25分、仕事は50分から。">Choose one goal. Give it 25 minutes of study or 50 minutes of uninterrupted work.</p>
+<a href="#app/focus"><span data-ja="タイマーを開く">Open timer</span> →</a></div></section>
+<section id="consistency"><div><small>03 &nbsp; / &nbsp; <span lang="ja">継続</span></small>
+<h2 data-ja="継続">Consistency</h2>
+<p data-ja="小さな積み重ねが、365日の記録になる。今日の一歩を残そう。">Every finished task leaves a mark. See a year of daily effort, one square at a time.</p>
+<a href="#app/today"><span data-ja="今日の記録を見る">View my year</span> →</a>
+<a class="second" href="#app/progress"><span data-ja="今週の進捗">Weekly progress</span> ↗</a></div></section>
+</main>
+<footer><a id="next" href="#focus">↓ &nbsp; <span data-ja="スクロール">Scroll</span></a>
+<nav><a href="#discipline" aria-label="01" aria-current="step"></a><a href="#focus" aria-label="02"></a><a href="#consistency" aria-label="03"></a></nav>
+<button id="motion">Motion on</button></footer>
+</body></html>

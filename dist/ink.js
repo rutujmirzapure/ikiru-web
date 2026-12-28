@@ -1,3 +1,4 @@
+(()=>{
 const find=s=>document.querySelector(s),links=[...document.querySelectorAll('nav a')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let jp=false,still=reduced.matches,paint,pending=false;
@@ -6,6 +7,7 @@ try{
  still=still||localStorage.getItem('ikiru.motion')==='off';
 }catch{}
 function draw(){
+ if(find("#landing")?.hidden){pending=false;return}
  pending=false;
  const offsets=links.map(a=>find(a.hash).offsetTop);
  const i=scrollY<offsets[1]?0:1;
@@ -24,7 +26,6 @@ function options(){
  document.documentElement.lang=jp?'ja':'en';
  document.documentElement.classList.toggle('still',still);
  document.querySelectorAll('[data-ja]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=jp?el.dataset.ja:el.dataset.en});
- document.querySelectorAll('a[href^="app.html"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',jp?'ja':'en');a.href='app.html'+u.search+u.hash});
  find('#lang').textContent=jp?'EN':'日本語';
  find('#motion').textContent=jp?(still?'動き オフ':'動き オン'):(still?'Motion off':'Motion on');
  find('#motion').setAttribute('aria-pressed',String(!still));queue();
@@ -35,4 +36,5 @@ reduced.onchange=e=>{still=e.matches;options()};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('pageshow',queue);
 options();
 import('./blade.js').then(m=>{paint=m.katana(find('canvas'));queue()}).catch(()=>find('canvas').remove());
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+addEventListener('landing-return',e=>{jp=e.detail==='ja';options()});
+})();

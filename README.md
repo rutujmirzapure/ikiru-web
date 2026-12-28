@@ -1,30 +1,47 @@
-# IKIRU — Brand New Day
+# IKIRU 生きる
 
-A bilingual, browser-local daily planner with recurring time blocks, study sessions, breaks, music, manual sleep logs and weekly progress.
+Plan a day, run a focus session, and review your week. IKIRU is an English and Japanese web app that keeps your records in your browser. It runs without an account, backend, API key, or package install.
 
-## Run and deploy
+[Contribute](CONTRIBUTING.md) · [Report a bug or suggest a feature](https://github.com/rutujmirzapure/ikiru-web/issues/new/choose) · [MIT license](LICENSE)
 
-Run `python3 -m http.server 8080 --directory dist` and open http://localhost:8080. No build step or API key is required. Publish the **contents of dist** on an HTTPS static host. Keep assets in the assets directory. To refresh offline files on future releases, change the cache version in dist/sw.js.
+## Try it locally
 
-## Daily use
+Clone the repository and serve the checked-in web app with Python 3.
 
-Edit a block with the three-dot button. Recurring changes apply from the selected day. An overlap warning prevents double booking. Use Study to start the timer, or choose a duration before starting. A paused timer must be resumed or reset before changing activities. Five-minute breaks earn no study credit.
+```sh
+git clone https://github.com/rutujmirzapure/ikiru-web.git
+cd ikiru-web
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-Select the profile button to switch language, set a name, or export a JSON backup. Import replaces the current browser data after confirmation. Backups include sleep and activity history. Keep them private. Data is stored per browser and site address. Local music files need to be selected again after a refresh.
+On Windows, use `py -3 -m http.server 8080 --bind 127.0.0.1 --directory dist` for the last command.
 
-## Verification
+Open [the landing page](http://127.0.0.1:8080/) and select **Open IKIRU**, or go straight to [Today](http://127.0.0.1:8080/dashboard.html). Try checking off a routine block, starting a Study or Work timer, and setting your wake time under Sleep.
 
-Run `node check.cjs` for the calendar, conflict, XP, resume and storage tests. To verify offline support, load over HTTPS, wait for service worker installation and reload offline. Installation support varies by browser. Sleep logs estimate time in bed from entered clock times. The app has no cloud sync or payment service.
+## Features
 
-## 3D skyline
+- Schedule recurring or one-off blocks and check for overlaps.
+- Run Study, Work and break timers with an optional soundtrack or local audio.
+- Set a bedtime goal and review seven days of manually logged time in bed.
+- Explore a year of activity and weekly progress.
+- Switch between English and Japanese. Turn off motion or choose 2D on supported views.
 
-Today and Zen share a Three.js renderer. Moving across the scene changes the viewing angle. More routine completions illuminate more windows. View 2D restores the illustrated background. Reduced-motion settings hold the camera still. The app uses a local copy of Three.js r180 from the official mrdoob/three.js release, with its MIT license in dist/vendor/LICENSE. No CDN or build command is required.
-Browsers without WebGL 2 use the same Three.js perspective camera with a simpler Canvas 2D renderer at up to 15 fps. If graphics initialization fails, the original illustration remains.
-Routine activity shows the last 365 local dates, with 0, 1, 2, 3 or 4+ routine completions per square. Use arrow keys or select a day to read its count.
+## Develop and deploy
 
-## Focus
-Study starts at 25 minutes and Work at 50. Change the duration before starting, or launch a session from a study or work block. Timed breaks restore the previous goal and duration. Daily totals use completed sessions only. Earlier sessions without mode information count as Study.
-Focus and Zen use the supplied still wallpapers in dist/assets/study.webp and dist/assets/work.webp. Zen remembers its skyline setting independently of Today.
+Use Node.js 22 or newer. The scripts only use built-in modules.
 
-## Landing page
-The root opens the monochrome scroll experience. app.html opens Today directly. The katana uses Three.js transforms and perspective projection with a Canvas 2D ink renderer. It redraws on scroll and resize. Motion off switches between still poses. Installed shortcuts open the dashboard.
+```sh
+node build.cjs
+node check.cjs
+node standalone.cjs IKIRU-Offline.html
+```
+
+The first command rebuilds the entry pages. The last creates an optional standalone file for personal use. See [the source map and review checklist](CONTRIBUTING.md) before opening a pull request. To self-host, publish only the contents of `dist/` on a static host. Keep the directory structure intact and review the [media notice](NOTICE.md) before redistributing assets.
+
+## Keep your records safe
+
+Your data belongs to the current browser profile and site origin. A different host, port, browser or downloaded copy can have separate storage. Export a JSON backup in Settings before changing devices or clearing site data. Import replaces current records after confirmation. Never attach a real backup to a public issue. See [security reporting](SECURITY.md).
+
+## License
+
+Original IKIRU code and documentation are available under the [MIT License](LICENSE). [Three.js](dist/vendor/LICENSE) has its own MIT notice. The code license excludes bundled photos, illustrations, branding and audio. See [NOTICE.md](NOTICE.md).

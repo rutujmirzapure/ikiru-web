@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.tar.gz
+.env
+.env.*
+.openai/
+*.pem
+*.key
+ikiru-*.json
+IKIRU-*.html
+private/
+dist/assets/*
+!dist/assets/night.svg
