@@ -6,13 +6,16 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const zen=document.getElementById('zenDialog');
   let engine,failed=false,busy=false,visible=false,frame=0,last=0,host;
-  let enabled=true;
-  try{enabled=localStorage.getItem('ikiru.3d')!=='off'}catch{}
+  let enabled=true,home3D=true,zen3D=false;
+  try{
+    home3D=localStorage.getItem('ikiru.3d')!=='off';
+    zen3D=localStorage.getItem('ikiru.zenCity')==='on';
+  }catch{}
   const control=document.createElement('button');
   control.className='scene-toggle';control.type='button';
   function label(){
     const jp=document.documentElement.lang==='ja';
-    control.textContent=enabled?(jp?'2D に切替':'View 2D'):(jp?'3D に切替':'View 3D');
+    control.textContent=zen.open?(enabled?(jp?'写真に戻す':'Show photo'):(jp?'3Dの街':'3D skyline')):enabled?(jp?'2D に切替':'View 2D'):(jp?'3D に切替':'View 3D');
     control.setAttribute('aria-pressed',String(enabled));
   }
   function stop(){cancelAnimationFrame(frame);frame=0}
@@ -59,7 +62,7 @@
   function mount(){
     if(failed)return;
     const next=zen.open?zen:document.querySelector('.hero');
-    label();
+    enabled=zen.open?zen3D:home3D;label();
     if(next===host){refresh();return}
     stop();size.disconnect();viewport.disconnect();
     host?.removeEventListener('pointermove',pointer);host?.removeEventListener('pointerleave',reset);
@@ -72,7 +75,8 @@
   }
   control.onclick=()=>{
     enabled=!enabled;stage.hidden=!enabled;label();
-    try{localStorage.setItem('ikiru.3d',enabled?'on':'off')}catch{}
+    if(zen.open)zen3D=enabled;else home3D=enabled;
+    try{localStorage.setItem(zen.open?'ikiru.zenCity':'ikiru.3d',enabled?'on':'off')}catch{}
     if(enabled)load();refresh();
   };
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();stage.classList.remove('ready')});

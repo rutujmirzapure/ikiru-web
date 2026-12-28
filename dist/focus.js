@@ -44,12 +44,12 @@ function sessionPage(today){
   const action=timer.end?'Pause':timer.remaining<timer.duration*60?'Resume':timer.break?'Resume':mode==='work'?'Start work':'Start study';
   return '<div class="session '+(timer.break?'resting':mode)+'">'+
     '<div class="focus-head"><h1>'+tr('Focus')+'</h1><button data-action="zen">⛶ &nbsp;'+tr('Zen mode')+'</button></div>'+
-    '<section class="dial-card"><div class="mode-switch">'+modes+'</div>'+
+    '<section class="dial-card"><div class="timer-glass"><div class="mode-switch">'+modes+'</div>'+
     (busy?'<div class="goal-label">'+tr(timer.task)+'</div>':'<input id="goal" maxlength="100" aria-label="'+tr('Session goal')+'" value="'+esc(goal)+'" placeholder="'+tr('What are you focusing on?')+'">')+
     '<div class="dial" id="dial"><div><small>'+esc(timer.break?t('Break'):modeTitle(timer))+'</small><strong id="mainTimer" role="timer"></strong><span id="dialStatus"></span></div></div>'+
     '<div class="lengths">'+presets+'<button data-action="custom" '+disabled+' aria-pressed="'+(!timer.break&&![15,25,50,90].includes(timer.duration))+'">'+tr('Custom')+'</button></div>'+
     '<div class="launch-row"><button data-action="resetTimer" aria-label="'+tr('Reset timer')+'" title="'+tr('Reset timer')+'">↺</button><button data-action="focusToggle">'+(timer.end?'Ⅱ':'▶')+' &nbsp;'+tr(action)+'</button><button data-action="musicToggle" aria-label="'+tr('Music')+'" id="sessionMusic">♫</button></div>'+
-    '<button class="take-five" data-action="break" '+disabled+'>'+tr('5 min break')+'</button></section>'+
+    '<button class="take-five" data-action="break" '+disabled+'>'+tr('5 min break')+'</button></div></section>'+
     '<div class="focus-head"><h2>'+tr('Focus today')+'</h2><span>'+totals.count+' · '+tr('Sessions')+'</span></div>'+
     '<div class="split-total"><div class="type-study">'+tr('Study')+' <b>'+totals.study+'m</b></div><div class="type-work">'+tr('Work')+' <b>'+totals.work+'m</b></div></div>'+
     '<section class="panel"><h2>'+tr('Session history')+'</h2>'+(history||'<p class="muted">'+tr('No sessions yet.')+'</p>')+'</section></div>';
@@ -65,6 +65,8 @@ function sessionAction(button){
 }
 function syncSession(seconds){
   const timer=state.timer;
+  const zen=$('zenDialog');
+  if(zen.dataset.mode!==focusMode(timer))zen.dataset.mode=focusMode(timer);
   $('sideMode').textContent=timer.break?t('Break'):modeTitle(timer);
   if(!$('dial'))return;
   $('dial').style.setProperty('--sweep',seconds/(timer.duration*60)*360+'deg');

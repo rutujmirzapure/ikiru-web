@@ -91,3 +91,58 @@ body[data-sky=sunset] .hero:before{background:linear-gradient(100deg,#0a1124f7,#
 .type-study{color:#84c6ff}.type-work{color:#c4a6ff}.session .history-row>div{min-width:0;overflow-wrap:anywhere}
 #timerTask{max-width:145px}
 @media(max-width:570px){.dial-card{padding:14px 10px 4px;border-radius:22px}.focus-head{margin-bottom:12px}.focus-head h1{font-size:26px}.lengths button{font-size:12px;padding:0 3px}.dial{width:clamp(195px,29svh,265px);margin-bottom:16px}#goal,.goal-label{margin:8px auto}.launch-row{margin-top:12px}.split-total>div{padding:11px}.session .panel{margin-bottom:0}}
+/* Focus posters stay still. Only the controls have a glass finish. */
+.session,#zenDialog{--poster:url(assets/study.webp);--tone:#312419;--tint:#ab6e32}
+.session.work,#zenDialog[data-mode=work],.session:has(.mode-switch [data-mode=work][aria-pressed=true]){--poster:url(assets/work.webp);--tone:#102820;--tint:#317355}
+.session{container-type:inline-size}
+.session.study{--accent:#99ddff}.session.work{--accent:#aff4cc;--glow:#60e0ad30}
+.session .dial-card,#zenDialog{
+ background:linear-gradient(90deg,#0b101afa 0%,#0b101ad9 33%,transparent 68%),
+ linear-gradient(0deg,#050a1685,transparent 30%),var(--poster) right center/auto 100% no-repeat,
+ linear-gradient(125deg,#101724,var(--tone) 49%,var(--tint))
+}
+.session .dial-card{padding:22px;position:relative;overflow:hidden}
+.timer-glass,#zenDialog .immersive{
+ background:linear-gradient(145deg,#18203199,#10172480);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border:1px solid #ffffff26;box-shadow:0 8px 40px #060c1833;border-radius:24px
+}
+.timer-glass{width:54%;max-width:390px;min-width:298px;padding:16px 12px 4px}
+.timer-glass .dial{width:min(28vh,245px);margin-bottom:16px}
+.timer-glass .dial:before{background:radial-gradient(circle at 50% 0%,#223142,#111724 75%)}
+.timer-glass .lengths button{padding:0 3px;font-size:12px}
+.timer-glass #goal::placeholder{color:#d3d9e3}
+.timer-glass .take-five:disabled{opacity:.72}
+#zenDialog{padding:clamp(14px,3vw,40px);overflow:auto}
+#zenDialog[open]{display:flex;align-items:center}
+#zenDialog .close{position:absolute;top:18px;left:18px;z-index:2;width:auto;min-width:60px;padding:0 14px;background:#111725e6}
+#zenDialog .immersive{width:52%;min-height:0;padding:clamp(20px,4vw,70px) 10px;gap:18px}
+#zenDialog .immersive strong{font-size:clamp(48px,12vw,190px)}
+#zenDialog .immersive h2{margin:0;max-height:20vh;overflow:auto}
+#zenDialog:has(.city-stage.ready:not([hidden])) .immersive{margin:auto}
+@container (max-width:600px){
+ .session .dial-card{padding:clamp(145px,51cqw,245px) 10px 10px;background:linear-gradient(0deg,#090f1b 6%,#0c1322e0 51%,transparent 76%),var(--poster) center top/100% auto no-repeat,var(--tone)}
+ .timer-glass{min-width:0;width:100%;margin:auto;padding:10px 8px 0}
+ .timer-glass .dial{width:clamp(165px,24svh,212px);margin-bottom:12px}
+ .timer-glass .lengths{gap:3px}.timer-glass .lengths button{padding:0 2px}
+ .timer-glass #goal,.timer-glass .goal-label{margin:4px auto}
+}
+@media(max-aspect-ratio: 1/1){
+ #zenDialog[open]{align-items:flex-end;justify-content:center;background:linear-gradient(0deg,#081020ef 0%,transparent 70%),var(--poster) center top/cover no-repeat,var(--tone)}
+ #zenDialog .immersive{width:100%;margin-bottom:64px}
+ #zenDialog .immersive strong{font-size:24vw}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #zenDialog .immersive{padding:14px 5px;gap:8px;margin-top:34px}
+ #zenDialog .immersive strong{font-size:9vw}
+ #zenDialog .scene-toggle{bottom:10px;right:10px}
+}
+@container (min-width:601px){
+ .session .dial-card{isolation:isolate;background:linear-gradient(110deg,#0b101a 24%,var(--tone))}
+ .session .dial-card:before{content:"";position:absolute;inset:0 0 0 53%;z-index:-1;background:var(--poster) center top/100% auto no-repeat;mask-image:linear-gradient(to right,transparent,#000 10%),linear-gradient(to bottom,black 78%,transparent 99%);mask-composite:intersect}
+ .session .dial-card:before{aspect-ratio:736/981;bottom:auto;width:47%}
+ .session:has([data-mode=work][aria-pressed=true]) .dial-card:before{aspect-ratio:auto;bottom:0;background-size:auto 100%;background-position:right center;mask-image:linear-gradient(to right,transparent,black 15%);mask-composite:add}
+}
+@media(min-aspect-ratio: 1/1){
+ #zenDialog:not(:has(.city-stage.ready:not([hidden]))) .immersive{width:46%}
+ #zenDialog:not(:has(.city-stage.ready:not([hidden]))) .immersive strong{font-size:10vw}
+}

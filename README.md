@@ -24,3 +24,4 @@ Routine activity shows the last 365 local dates, with 0, 1, 2, 3 or 4+ routine c
 
 ## Focus
 Study starts at 25 minutes and Work at 50. Change the duration before starting, or launch a session from a study or work block. Timed breaks restore the previous goal and duration. Daily totals use completed sessions only. Earlier sessions without mode information count as Study.
+Focus and Zen use the supplied still wallpapers in dist/assets/study.webp and dist/assets/work.webp. Zen remembers its skyline setting independently of Today.
