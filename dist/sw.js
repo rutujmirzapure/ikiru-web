@@ -1,5 +1,5 @@
-const prefix='ikiru-'+self.registration.scope,version=prefix+'-2.0.1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','style.css','routine.js','studio.js','manifest.webmanifest','assets/city.webp','assets/icon.png','assets/small.png','assets/focus.mp3'])).then(()=>self.skipWaiting())));
+const prefix='ikiru-'+self.registration.scope,version=prefix+'-2.1.1';
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','style.css','routine.js','studio.js','city.js','skyline.js','vendor/three.module.min.js','vendor/three.core.min.js','manifest.webmanifest','assets/city.webp','assets/icon.png','assets/small.png','assets/focus.mp3'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const req=e.request;

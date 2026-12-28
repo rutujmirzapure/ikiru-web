@@ -15,3 +15,8 @@ Select the profile button to switch language, set a name, or export a JSON backu
 ## Verification
 
 Run `node check.cjs` for the calendar, conflict, XP, resume and storage tests. To verify offline support, load over HTTPS, wait for service worker installation and reload offline. Installation support varies by browser. Sleep logs estimate time in bed from entered clock times. The app has no cloud sync or payment service.
+
+## 3D skyline
+
+Today and Zen share a Three.js renderer. Moving across the scene changes the viewing angle. More routine completions illuminate more windows. View 2D restores the illustrated background. Reduced-motion settings hold the camera still. The app uses a local copy of Three.js r180 from the official mrdoob/three.js release, with its MIT license in dist/vendor/LICENSE. No CDN or build command is required.
+Browsers without WebGL 2 use the same Three.js perspective camera with a simpler Canvas 2D renderer at up to 15 fps. If graphics initialization fails, the original illustration remains.
