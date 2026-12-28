@@ -1,1 +1,17 @@
-# ikiru-web
+# IKIRU — Brand New Day
+
+A bilingual, browser-local daily planner with recurring time blocks, study sessions, breaks, music, manual sleep logs and weekly progress.
+
+## Run and deploy
+
+Run `python3 -m http.server 8080 --directory dist` and open http://localhost:8080. No build step or API key is required. Publish the **contents of dist** on an HTTPS static host. Keep assets in the assets directory. To refresh offline files on future releases, change the cache version in dist/sw.js.
+
+## Daily use
+
+Edit a block with the three-dot button. Recurring changes apply from the selected day. An overlap warning prevents double booking. Use Study to start the timer, or choose a duration before starting. A paused timer must be resumed or reset before changing activities. Five-minute breaks earn no study credit.
+
+Select the profile button to switch language, set a name, or export a JSON backup. Import replaces the current browser data after confirmation. Backups include sleep and activity history. Keep them private. Data is stored per browser and site address. Local music files need to be selected again after a refresh.
+
+## Verification
+
+Run `node check.cjs` for the calendar, conflict, XP, resume and storage tests. To verify offline support, load over HTTPS, wait for service worker installation and reload offline. Installation support varies by browser. Sleep logs estimate time in bed from entered clock times. The app has no cloud sync or payment service.
