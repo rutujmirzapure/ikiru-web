@@ -93,7 +93,10 @@ setInterval(()=>{
 
 if(!state.firstDay){state.firstDay=[...Object.keys(state.checks),dateKey()].sort()[0];save()}
 $('sleepDate').max=dateKey();
+const entryLanguage=new URLSearchParams(location.search).get('lang');
+if(entryLanguage==='ja'||entryLanguage==='en'){state.lang=entryLanguage;save();history.replaceState(null,'',location.pathname+location.hash)}
 daylight();render();
 if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline cache unavailable'));
 }
+if(['planner','focus','progress','sleep','today'].includes(location.hash.slice(1)))switchPage(location.hash.slice(1));

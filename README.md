@@ -25,3 +25,6 @@ Routine activity shows the last 365 local dates, with 0, 1, 2, 3 or 4+ routine c
 ## Focus
 Study starts at 25 minutes and Work at 50. Change the duration before starting, or launch a session from a study or work block. Timed breaks restore the previous goal and duration. Daily totals use completed sessions only. Earlier sessions without mode information count as Study.
 Focus and Zen use the supplied still wallpapers in dist/assets/study.webp and dist/assets/work.webp. Zen remembers its skyline setting independently of Today.
+
+## Landing page
+The root opens the monochrome scroll experience. app.html opens Today directly. The katana uses Three.js transforms and perspective projection with a Canvas 2D ink renderer. It redraws on scroll and resize. Motion off switches between still poses. Installed shortcuts open the dashboard.
