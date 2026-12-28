@@ -28,3 +28,18 @@ console.log('Calendar, conflicts, XP, resume and storage checks passed.');
  }
  console.log('Activity calendar and completion levels passed.');
 }
+
+{
+ const {changeMode,focusTotals,finishFocus}=require('./dist/focus.js');
+ const check=require('node:assert/strict'), today='2026-12-28';
+ const timer={duration:25,remaining:1500,task:'Study',end:null};
+ const data={timer,sessions:[{date:today,minutes:20},{date:'2026-12-27',minutes:30}]};
+ check.ok(changeMode(timer,'work'));check.equal(timer.duration,50);
+ timer.remaining=2470;check.equal(changeMode(timer,'study'),false);
+ timer.end=10;finishFocus(data,today);finishFocus(data,today);
+ check.deepEqual(focusTotals(data.sessions,today),{study:20,work:50,count:2});
+ Object.assign(timer,{break:true,end:100,previous:50,previousTask:'API',task:'5 min break',duration:5});
+ finishFocus(data,today);check.equal(timer.task,'API');check.equal(timer.remaining,3000);
+ check.equal(data.sessions.length,3);check.ok(changeMode(timer,'study'));check.equal(timer.duration,25);
+ console.log('Focus modes, paused sessions, legacy totals and breaks passed.');
+}

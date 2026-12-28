@@ -27,7 +27,7 @@ $('durationForm').onsubmit=e=>{
 };
 $('break').onclick=()=>{
  if(!canChange())return;
- state.timer={previous:state.timer.duration,duration:5,remaining:300,task:'5 min break',break:true,end:Date.now()+300000};
+ state.timer={mode:focusMode(state.timer),previousTask:state.timer.task,previous:state.timer.duration,duration:5,remaining:300,task:'5 min break',break:true,end:Date.now()+300000};
  save();render();
 };
 $('zen').onclick=()=>{$('zenDialog').showModal();updateTimer()};
@@ -56,7 +56,7 @@ function valid(s){
  s.checks&&typeof s.checks==='object'&&!Array.isArray(s.checks)&&Object.entries(s.checks).every(([d,a])=>date(d)&&Array.isArray(a)&&a.every(name))&&
  Array.isArray(s.sleep)&&s.sleep.every(x=>date(x.date)&&clock(x.bed)&&clock(x.wake)&&x.minutes===(mins(x.wake)-mins(x.bed)+1440)%1440)&&
  Array.isArray(s.sessions)&&s.sessions.every(x=>date(x.date)&&name(x.task)&&count(x.minutes))&&
- count(timer.duration)&&name(timer.task)&&Number.isInteger(timer.remaining)&&timer.remaining>=0&&timer.remaining<=timer.duration*60&&
+ (!timer.previousTask||name(timer.previousTask))&&count(timer.duration)&&name(timer.task)&&Number.isInteger(timer.remaining)&&timer.remaining>=0&&timer.remaining<=timer.duration*60&&
  (!timer.previous||count(timer.previous))&&(timer.end===null||Number.isSafeInteger(timer.end));
 }
 $('import').onclick=()=>$('backup').click();
