@@ -80,8 +80,9 @@ let viewedDate=dateKey();
 setInterval(()=>{
  if(viewedDate!==dateKey()){viewedDate=dateKey();render()}
  daylight();
- if(page==='today'||page==='planner'){
-  const d=page==='today'?dateKey():day;
+ if(page==='today'&&document.querySelector('.daily')?.dataset.minute!==localClock())render();
+ if(page==='planner'){
+  const d=day;
   const rows=todayBlocks(d);
   document.querySelectorAll('.task').forEach((el,i)=>{
    const b=rows[i];if(!b)return;

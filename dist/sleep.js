@@ -32,7 +32,7 @@ function sleepView(today){
     <section class="panel moonrise">
       <small>${last?tr('Latest log','最新の記録')+' · '+nightDate(last.date):tr('Tonight’s plan','今夜の予定')}</small>
       <h2>${last?nightDuration(last.minutes):time(bed)}</h2>
-      <div>${last?time(last.bed)+' → '+time(last.wake):tr('Bedtime for a ','就寝予定 · ')+time(wake)+tr(' wake-up',' 起床')}</div>
+      <div>${last?time(last.bed)+' → '+time(last.wake):tr('Wake at ','起床時刻 · ')+time(wake)}</div>
       <div class="night-caption">${last?(last.minutes>=goal?tr('Goal reached','目標達成'):nightDuration(goal-last.minutes)+tr(' below goal','不足')):tr('Log a night to see your progress.','睡眠を記録して進捗を確認しましょう。')}</div>
     </section>
     <section class="panel night-plan">

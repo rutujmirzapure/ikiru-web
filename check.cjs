@@ -54,3 +54,16 @@ assert.equal(night.nightLength('00:00','00:00'),0);
 assert.equal(night.planBed('07:00',450),'23:30');
 assert.equal(night.planBed('12:00',480),'04:00');
 console.log('Sleep duration and bedtime checks passed.');
+
+const {selectBlock,weeklySummary}=require('./dist/journey.js');
+const routine=[{start:'06:00',end:'07:00'},{start:'09:00',end:'10:00'},{start:'13:00',end:'14:00'}];
+assert.equal(selectBlock(routine,'08:00',()=>false),routine[1]);
+assert.equal(selectBlock(routine,'09:00',()=>false),routine[1]);
+assert.equal(selectBlock(routine,'09:30',b=>b===routine[1]),routine[2]);
+assert.equal(selectBlock(routine,'10:00',()=>false),routine[2]);
+assert.equal(selectBlock(routine,'14:00',()=>false),null);
+assert.equal(selectBlock(routine,'01:00',()=>true),null);
+const summary=weeklySummary([yesterday,today],()=>({n:1,total:2,pct:50}),[{date:today},{date:'2024-01-01'}],today);
+assert.deepEqual(summary,{average:50,xp:30,runs:1,count:1});
+assert.equal(weeklySummary([today],()=>({n:0,total:0,pct:0}),[],today).average,null);
+console.log('Daily ordering, session windows and weekly totals passed.');

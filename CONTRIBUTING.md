@@ -16,6 +16,7 @@ First contributions are welcome. You can help by reproducing a bug, improving Ja
 | --- | --- |
 | Landing page and katana | landing.html, dist/ink.css, dist/ink.js, dist/blade.js |
 | Dashboard markup, navigation and appearance | dist/app.html, dist/route.js, dist/style.css |
+| Today, current activity and weekly summaries | dist/journey.js |
 | State, translations, backups and local audio | dist/app.js, dist/studio.js |
 | Scheduling, timer, heatmap and sleep | dist/routine.js, dist/focus.js, dist/activity.js, dist/sleep.js |
 | Three.js background | dist/city.js, dist/skyline.js |

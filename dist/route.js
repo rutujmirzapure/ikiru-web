@@ -17,7 +17,7 @@
         if(state.lang!==lang){state.lang=lang;save()}
       }
       switchPage(match[1]);
-      dashboard.querySelector('.brand').focus({preventScroll:true});
+      dashboard.querySelector('.emblem').focus({preventScroll:true});
     }else{
       document.body.classList.remove('in-session');
       dispatchEvent(new CustomEvent('landing-return',{detail:state.lang}));
