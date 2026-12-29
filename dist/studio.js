@@ -30,7 +30,7 @@ $('break').onclick=()=>{
  state.timer={mode:focusMode(state.timer),previousTask:state.timer.task,previous:state.timer.duration,duration:5,remaining:300,task:'5 min break',break:true,end:Date.now()+300000};
  save();render();
 };
-$('zen').onclick=()=>{$('zenDialog').showModal();updateTimer()};
+$('zen').onclick=()=>{$('zenReward').textContent='';$('zenDialog').showModal();updateTimer()};
 $('zenToggle').onclick=()=>{toggleTimer();render()};
 $('zenMusic').onclick=()=>$('musicToggle').click();
 $('original').onclick=()=>{

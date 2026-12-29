@@ -393,3 +393,40 @@
  .timeline .task{gap:6px;grid-template-columns:56px 8px minmax(0,1fr) auto}
 }
 .moment .portrait{object-fit:contain;object-position:right bottom;right:4%;top:auto;bottom:0;max-height:98%;filter:saturate(.7)}
+/* Milestones share the same XP as the routine and timer. */
+#sidePoints{font-size:13px;letter-spacing:.02em;font-weight:600;background:#edc37a0a;border:1px solid #edc37a34;border-radius:22px;padding:8px 14px;font-variant-numeric:tabular-nums}
+#sidePoints:hover{background:#edc37a19}
+#toast{color:var(--text);background:#1c1a16;border:1px solid #edc37a47;border-radius:22px;pointer-events:none;z-index:25;text-align:center;width:max-content;max-width:94vw;font-size:15px}
+#zenReward{color:var(--gold)}
+#zenReward:empty{display:none}
+.rank-panel{border:1px solid #373127;border-radius:19px;overflow:hidden;margin-bottom:32px;background:#10100f}
+.rank-landscape{padding:29px 32px;background:linear-gradient(90deg,#10100f 24%,transparent 77%),url(assets/night.svg) right center/auto 100% no-repeat,#0b0b0b}
+.rank-copy{width:min(55%,400px)}
+.rank-panel h2{font:normal clamp(32px,5vw,48px)/1.1 Georgia,'Yu Mincho',serif;letter-spacing:-.04em;margin:10px 0 22px}
+.rank-track{height:5px;border-radius:8px;background:#39352e;overflow:hidden}
+.rank-track i{display:block;height:100%;background:var(--gold);border-radius:8px}
+.rank-panel p{font-size:15px;color:#d2cabe;line-height:1.55;margin:10px 0 0}
+.rank-panel details{border-top:1px solid var(--line);padding:0 32px}
+.rank-panel summary{cursor:pointer;display:flex;gap:12px;align-items:center;min-height:54px;list-style:none;font-weight:550}
+.rank-panel summary::-webkit-details-marker{display:none}
+.rank-panel summary span{margin-left:auto;color:var(--gold);font-size:14px}
+.rank-panel summary:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid var(--muted);border-width:0 1.5px 1.5px 0}
+.rank-panel details[open] summary:after{transform:rotate(225deg)}
+.rank-panel ol{padding:0;margin:0;list-style:none}
+.rank-panel li{display:flex;align-items:center;padding:10px 0;gap:12px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.rank-panel li span:first-child{display:grid;place-items:center;width:28px;height:28px;border:1px solid #393731;border-radius:50%}
+.rank-panel .reached{color:var(--gold)}
+.rank-panel [aria-current] span:first-child{background:var(--gold);color:#15110c}
+.rank-panel li span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+.rank-panel details p{margin:8px 0 22px;font-size:14px;color:var(--muted)}
+@media(max-width:850px){#toast{bottom:calc(90px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){
+ .rank-panel{margin-bottom:24px}
+ .rank-panel details{padding:0 16px}
+ .rank-landscape{padding:22px 16px;background-position:center,right -48px center;background-image:linear-gradient(90deg,#10100f 24%,#10100fd9 44%,transparent 82%),url(assets/night.svg)}
+ .rank-copy{width:62%}
+ .rank-panel h2{font-size:30px;margin-bottom:18px}
+ .rank-panel p{font-size:14px}
+ .rank-panel li{gap:7px}
+ #sidePoints{padding:7px 10px}
+}

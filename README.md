@@ -20,6 +20,8 @@ Open [the landing page](http://127.0.0.1:8080/) and select **Open IKIRU**, or go
 
 ## Features
 
+Tap the XP badge to see seven levels, from Wanderer to Legend. Completed routine blocks earn 10 XP and finished Study or Work sessions earn 20 XP. Levels reflect current lifetime XP. Undoing a block reverses the points, and rest days never subtract XP.
+
 Today highlights a running timer or the next unfinished block. The header opens the timer and soundtrack. Progress shows the annual activity grid and seven-day totals. Weekly completion averages scheduled days since tracking began. Days without a schedule are excluded.
 
 - Schedule recurring or one-off blocks and check for overlaps.

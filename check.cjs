@@ -67,3 +67,18 @@ const summary=weeklySummary([yesterday,today],()=>({n:1,total:2,pct:50}),[{date:
 assert.deepEqual(summary,{average:50,xp:30,runs:1,count:1});
 assert.equal(weeklySummary([today],()=>({n:0,total:0,pct:0}),[],today).average,null);
 console.log('Daily ordering, session windows and weekly totals passed.');
+
+const {rankAt}=require('./dist/journey.js');
+assert.deepEqual(rankAt(0),{index:0,level:1,remaining:50,percent:0});
+assert.equal(rankAt(40).remaining,10);
+assert.equal(rankAt(50).level,2);
+assert.equal(rankAt(100).percent,50);
+assert.equal(rankAt(150).level,3);
+assert.equal(rankAt(3000).percent,100);
+assert.equal(rankAt(5000).remaining,0);
+const ledger={blocks:[{id:'x',repeat:true}],checks:{[today]:['x','x']},sessions:[{date:yesterday}]};
+assert.equal(pointsFor(ledger,today),30);
+ledger.checks[today]=[];
+assert.equal(pointsFor(ledger,tomorrow),20);
+assert.equal(rankAt(pointsFor(ledger,today)).level,rankAt(pointsFor(ledger,tomorrow)).level);
+console.log('XP thresholds, undo, duplicate and rest-day checks passed.');
